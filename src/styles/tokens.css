@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Design Tokens — Modern Luxury Menswear Foundation
+   Supports both the editorial Customer Storefront and operational Admin Console.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+  --text-3xl: 2.25rem;     /* 36px */
+  --text-4xl: 3rem;        /* 48px */
+  --text-hero: clamp(2.5rem, 5vw, 4.25rem);
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.3;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.08em;
+  --tracking-widest: 0.16em;
+
+  /* Storefront Palette — Quiet Luxury Menswear (Alabaster, Obsidian, Espresso, Bronze) */
+  --color-bg-ivory: #FAF8F5;
+  --color-bg-stone: #F3EFE9;
+  --color-bg-white: #FFFFFF;
+  --color-bg-obsidian: #121211;
+  --color-bg-charcoal: #1E1D1B;
+
+  --color-ink-primary: #141413;
+  --color-ink-secondary: #4D4A44;
+  --color-ink-muted: #6E6A63;
+  --color-ink-inverse: #FAF8F5;
+  --color-ink-inverse-muted: #C2BCB2;
+
+  --color-accent-bronze: #8A6D4B;
+  --color-accent-bronze-hover: #72583B;
+  --color-accent-espresso: #2B241E;
+
+  --color-border-hairline: #E4DFD6;
+  --color-border-strong: #C9C1B4;
+  --color-border-dark: #2E2C28;
+
+  /* Admin Console Palette — Operational Precision */
+  --admin-bg: #F4F5F7;
+  --admin-surface: #FFFFFF;
+  --admin-surface-subtle: #F9FAFB;
+  --admin-sidebar-bg: #131518;
+  --admin-sidebar-hover: #1E2228;
+  --admin-sidebar-active: #282D35;
+  --admin-ink: #111317;
+  --admin-ink-secondary: #4B525E;
+  --admin-ink-muted: #68707D;
+  --admin-border: #E2E5EA;
+  --admin-accent: #1F2937;
+
+  /* Semantic Status Colors (Accessible contrast) */
+  --status-success-bg: #ECFDF3;
+  --status-success-text: #065F46;
+  --status-warning-bg: #FEF7EC;
+  --status-warning-text: #92400E;
+  --status-danger-bg: #FEF2F2;
+  --status-danger-text: #991B1B;
+  --status-info-bg: #F0F4F8;
+  --status-info-text: #1E3A5F;
+
+  /* Focus Ring */
+  --focus-ring-color: #8A6D4B;
+  --focus-ring-offset: 2px;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  /* Container Widths */
+  --container-narrow: 48rem;   /* 768px */
+  --container-standard: 78rem; /* 1248px */
+  --container-wide: 90rem;     /* 1440px */
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(18, 18, 17, 0.05);
+  --shadow-sm: 0 2px 8px rgba(18, 18, 17, 0.06);
+  --shadow-md: 0 10px 30px rgba(18, 18, 17, 0.08);
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Layout Dimensions */
+  --store-header-height: 4.5rem;
+  --admin-sidebar-width: 16rem;
+  --admin-topbar-height: 4rem;
+}
