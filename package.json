@@ -4,13 +4,13 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "dev:api": "tsx watch server/index.js",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
-    "db:migrate": "tsx server/migrate.js",
-    "db:seed": "tsx server/seed.js",
-    "start:api": "node --import tsx server/index.js"
+    "dev": "npm --prefix frontend run dev",
+    "dev:api": "npm --prefix backend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "db:migrate": "npm --prefix backend run db:migrate",
+    "db:seed": "npm --prefix backend run db:seed",
+    "start:api": "npm --prefix backend run start"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

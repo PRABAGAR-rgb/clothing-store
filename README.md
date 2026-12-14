@@ -1,12 +1,11 @@
 # SWAG FASHION local development
 
-## Stack and data flow
+## Stack and folder structure
 
-The storefront and admin UI use React 19, TypeScript, and Vite. Browser requests go to the
-Express API (`/api`); only the API server connects to MySQL. Admin/customer sessions use
-HttpOnly, SameSite cookies backed by hashed tokens in MySQL. Uploaded images are stored outside
-the database (local development storage by default), with their URLs and metadata stored in
-MySQL.
+- **`frontend/`**: React 19, TypeScript, Vite storefront and admin console (`frontend/src`, `frontend/public`, `frontend/index.html`, `frontend/vite.config.ts`).
+- **`backend/`**: Express 5 REST API, MySQL connection pool, schema migrations (`backend/migrations`), seed script (`backend/seed.js`), and local image storage adapter (`backend/storage`).
+
+Browser requests go to `/api` (proxied in dev to `http://localhost:3001`); only the backend API connects to MySQL. Admin/customer sessions use HttpOnly, SameSite cookies backed by hashed tokens in MySQL. Uploaded images are stored under `uploads/`, with their URLs and metadata stored in MySQL.
 
 ## Requirements
 
@@ -58,19 +57,32 @@ The seed command is development-only. It imports the existing catalog fixtures a
 products, variants, inventory, collections, offers, and the admin account configured in `.env`.
 It does not run when `NODE_ENV=production`.
 
-Run the API and frontend in separate PowerShell terminals:
+Run the backend and frontend from the root folder (or inside `backend/` and `frontend/` directly):
 
 ```powershell
+# Terminal 1 — Backend API (or: cd backend; npm.cmd run dev)
 npm.cmd run dev:api
 ```
 
 ```powershell
+# Terminal 2 — Frontend Vite UI (or: cd frontend; npm.cmd run dev)
 npm.cmd run dev
 ```
 
-Open the Vite URL (normally `http://localhost:5173`). The Vite dev server proxies API and uploaded
-image requests to `http://localhost:3001`. Sign in to `/admin` using `SEED_ADMIN_EMAIL` and
-`SEED_ADMIN_PASSWORD`.
+cd "d:\clothing store\backend"
+npm.cmd run dev
+
+cd "d:\clothing store\frontend"
+npm.cmd run dev
+
+cd "d:\clothing store"
+npm.cmd run dev:api
+
+cd "d:\clothing store"
+npm.cmd run dev
+
+
+Open `http://localhost:5173` (or `http://localhost:5173/admin` for the Admin Dashboard). The Vite dev server proxies `/api` and `/uploads` requests to `http://localhost:3001`. Sign in to `/admin` using `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` configured in `.env`.
 
 For a production frontend build, run `npm.cmd run build`. The production API should be started
 with `npm.cmd run start:api` after configuring production environment variables and running
@@ -85,7 +97,7 @@ migrations with the separate migration account.
   until a provider integration is implemented and configured.
 - **Images:** `IMAGE_STORAGE_PROVIDER=local` stores uploads under `uploads/`, outside MySQL.
   The directory is ignored by Git. For deployment, provide durable storage and implement a
-  compatible adapter in `server/storage/`; the database stores only the image URL and metadata.
+  compatible adapter in `backend/storage/`; the database stores only the image URL and metadata.
 - **Admin bootstrap:** Seeding requires a private `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD`.
   The password must be 12-128 characters and is hashed before it is stored. Rerunning the seed
   updates the password for that existing admin account; it refuses to promote an existing customer
