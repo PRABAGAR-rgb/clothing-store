@@ -17,7 +17,7 @@ if (
 }
 
 const app = express();
-const port = Number(process.env.API_PORT || 3001);
+const port = Number(process.env.PORT || process.env.API_PORT || 3001);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const uploadDirectory = path.resolve(__dirname, '..', process.env.UPLOAD_DIR || 'uploads');
 
@@ -55,8 +55,8 @@ app.use((error, _req, res, _next) => {
   });
 });
 
-const server = app.listen(port, () => {
-  console.log(`Swag Fashion API listening on http://localhost:${port}`);
+const server = app.listen(port, '0.0.0.0', () => {
+  console.log(`SWAG FASHION API running on port ${port}`);
 });
 
 async function shutdown() {
