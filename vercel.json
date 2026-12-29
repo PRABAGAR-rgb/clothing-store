@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://clothing-store-1-uq6t.onrender.com/api/health:path*"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "https://clothing-store-1-uq6t.onrender.com/api/health:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
